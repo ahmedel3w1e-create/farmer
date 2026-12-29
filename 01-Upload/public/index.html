@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رِواق | مكتبة المذاكرة</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="#home"><span class="logo">▥</span><span>رِواق<small>مكتبة المذاكرة</small></span></a>
+<div class="nav-label">القائمة الرئيسية</div>
+<nav id="nav"></nav>
+<div class="side-note"><span>✦</span> مساحتك الخاصة للمذاكرة</div>
+</aside>
+<main>
+<header class="top"><div class="breadcrumb" id="crumb">المكتبة / الرئيسية</div><button class="primary" id="add">＋ إضافة جديد</button></header>
+<div id="content"></div>
+</main>
+</div>
+<dialog id="lock"><form id="unlockForm"><div class="dialog-head"><h2>فتح الإضافة</h2><button type="button" class="close" data-close="lock">×</button></div>
+<label>كلمة المرور<input id="password" type="password" inputmode="numeric" autocomplete="current-password" required></label>
+<p id="lockError" role="alert"></p><button class="primary" type="submit">متابعة</button></form></dialog>
+<dialog id="editor"><form id="form"><div class="dialog-head"><h2>إضافة إلى المكتبة</h2><button type="button" class="close" data-close="editor">×</button></div>
+<label>نوع الإضافة<select id="kind"><option value="file">ملفات PDF</option><option value="subject">مادة جديدة</option></select></label>
+<div id="fileFields"><label>المادة<select id="subjectSelect"></select></label><label>اختر ملفات PDF<input id="files" type="file" accept=".pdf,application/pdf" multiple></label></div>
+<div id="subjectFields" hidden><label>اسم المادة<input id="subjectName" maxlength="80" placeholder="مثال: علم النبات"></label></div>
+<p class="muted">الإضافات الجديدة تُحفظ في هذا المتصفح على هذا الجهاز.</p>
+<button class="primary" type="submit">حفظ الإضافة</button><p id="error" role="alert"></p>
+</form></dialog>
+<dialog id="reader"><div class="reader-head"><strong id="readerTitle"></strong><div><a id="openFile" target="_blank" rel="noopener">فتح منفصل ↗</a><button class="close" data-close="reader">×</button></div></div><iframe id="frame" title="قارئ PDF"></iframe></dialog>
+<div id="toast" role="status"></div>
+<script src="subjects.js"></script><script src="app.js"></script>
+</body></html>
